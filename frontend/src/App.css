@@ -109,6 +109,19 @@ body {
   z-index: 20;
 }
 
+/* Mobile top bar (hidden on desktop) */
+.mobile-topbar {
+  display: none;
+}
+.mobile-topbar .mobile-logo {
+  box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+}
+.mobile-topbar .mobile-refresh {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+}
+
 .sidebar-logo {
   margin-bottom: 2rem;
 }
@@ -188,6 +201,40 @@ body {
   flex-direction: column;
   gap: 1.5rem;
   min-height: 100vh;
+}
+
+/* Responsive layout for mobile devices */
+@media (max-width: 768px) {
+  .sidebar-nav { display: none; }
+  .mobile-topbar {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    padding: 0 12px;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(7,13,26,0.55);
+    z-index: 30;
+    gap: 12px;
+  }
+  .mobile-topbar .logo-icon { width: 36px; height: 36px; border-radius: 10px; }
+
+  .main-area {
+    margin-left: 0;
+    margin-right: 0;
+    padding-top: 72px; /* account for topbar */
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .right-sidebar { display: none; }
+
+  .header-title { font-size: 2rem; }
+
+  .city-bg { top: 0; }
 }
 
 /* ── Header ── */
